@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsath — Portfolio</title>
+<style>
+:root{
+  --yellow:#ffbf2e; --orange:#ff7f50; --purple:#6a5acd; --blue:#00bfff; --green:#32cd32; --dark:#222; --muted:#7a7a7a; --white:#fff;
+  --glass: rgba(255,255,255,0.92); --max-width:1100px; --radius:12px; --shadow:0 8px 24px rgba(0,0,0,0.08);
+  --font-sans:"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;font-family:var(--font-sans);background:linear-gradient(180deg,#fafafa,#eef2f4);scroll-behavior:smooth;}
+a{color:inherit;text-decoration:none;transition:0.3s;}
+img{max-width:100%;display:block;border-radius:6px;}
+.wrap{max-width:var(--max-width);margin:28px auto;padding:18px;background:var(--white);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 6px;position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(6px);z-index:999;box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+.brand{display:flex;gap:12px;align-items:center;}
+.logo{width:60px;height:60px;border-radius:50%;overflow:hidden;border:4px solid var(--yellow);}
+nav{display:flex;gap:12px;}
+nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--dark);position:relative;}
+nav a::after{content:'';position:absolute;left:0;bottom:0;width:0%;height:3px;background:var(--yellow);border-radius:4px;transition:0.3s;}
+nav a:hover::after{width:100%;}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:28px 12px;background:linear-gradient(90deg,#ffefba,#ffffff);border-radius:16px;}
+.title{font-size:34px;margin:8px 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.title .name{color:var(--yellow);font-weight:900;}
+.tagline{font-weight:600;color:#333;margin-bottom:8px;}
+.bio{color:var(--purple);font-weight:600;max-width:64ch;margin-bottom:12px;}
+.btn{background:var(--dark);color:var(--white);padding:10px 16px;border-radius:999px;font-weight:700;border:none;cursor:pointer;transition:0.3s;}
+.btn:hover{transform:scale(1.05);}
+.btn.secondary{background:linear-gradient(90deg,var(--orange),var(--yellow),var(--purple),var(--blue));color:#fff;border:none;}
+.profile-frame{width:360px;height:360px;border-radius:50%;overflow:hidden;border:10px solid rgba(255,191,46,0.12);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#f6f0e6);}
+.profile-frame img{width:100%;height:100%;object-fit:cover;}
+.card{background:var(--glass);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-top:16px;}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chip{padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;transition:0.3s;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.chip:nth-child(1){background:linear-gradient(90deg,var(--orange),var(--yellow));}
+.chip:nth-child(2){background:linear-gradient(90deg,var(--purple),var(--blue));}
+.chip:nth-child(3){background:linear-gradient(90deg,var(--orange),var(--purple));}
+.chip:nth-child(4){background:linear-gradient(90deg,var(--green),var(--blue));}
+.chip:nth-child(5){background:linear-gradient(90deg,var(--blue),var(--purple));}
+.chip:nth-child(6){background:linear-gradient(90deg,var(--orange),var(--green));}
+.timeline{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.timeline .item{background:#fff;padding:12px;border-radius:10px;border-left:6px solid var(--yellow);box-shadow:0 6px 14px rgba(0,0,0,0.04);}
+.trading-card{background:linear-gradient(180deg,#fff,#fff);padding:12px;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,0.06);margin-top:12px;}
+.trade-head{display:flex;align-items:center;gap:12px;}
+.trade-thumb{width:74px;height:74px;border-radius:10px;overflow:hidden;flex:0 0 74px;}
+.trade-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.stat{background:linear-gradient(90deg,var(--orange),var(--yellow),var(--purple));padding:10px;border-radius:10px;min-width:100px;text-align:center;color:#fff;font-weight:700;box-shadow:0 6px 12px rgba(0,0,0,0.03);}
+.contact-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+.contact-list a{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--orange),var(--yellow),var(--purple),var(--blue));color:#fff;font-weight:700;transition:0.3s;box-shadow:0 6px 18px rgba(0,0,0,0.12);}
+.contact-list a:hover{transform:scale(1.05);text-decoration:underline;}
+.trading-btn{display:inline-block;padding:12px 22px;font-weight:700;color:#fff;border-radius:999px;background:linear-gradient(90deg,#ffbf2e,#ff7f50,#6a5acd,#00bfff);background-size:300% 100%;text-decoration:none;transition:0.4s ease-in-out;box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.trading-btn:hover{animation: gradientMove 2s linear infinite;transform: translateY(-3px) scale(1.05);}
+@keyframes gradientMove{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+footer{text-align:center;color:var(--muted);padding:14px 6px;font-size:13px;margin-top:10px;}
+@media(max-width:980px){.hero{grid-template-columns:1fr;grid-auto-rows:auto;}.profile-frame{width:260px;height:260px;margin:0 auto;}nav{display:none;}}
+@media(max-width:600px){.title{font-size:28px}.profile-frame{width:200px;height:200px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header>
+<div class="brand">
+<div class="logo"><img src="WhatsApp Image 2025-11-18 at 14.48.53_22ac2e3c.jpg" alt="Arsath"></div>
+<div>
+<h1>Arsath</h1>
+<p style="font-size:13px;color:var(--muted)">IAT Student • Forex Trader</p>
+</div>
+</div>
+<nav>
+<a href="#home">Home</a>
+<a href="Academic_CV_Template__1_.pdf" target="_blank">Resume</a>
+<a href="#portfolio">Portfolio</a>
+<a href="https://www.tradingview.com/chart/MLxV7eDl/?symbol=OANDA%3AXAUUSD" target="_blank">Trading</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<div>
+<div class="title"><span>I'm</span> <span class="name">Arsath</span></div>
+<div class="tagline">Instrumentation & Automation Tech — University of Colombo · BIT University of Moratuwa</div>
+<p class="bio">I'm an aspiring Instrumentation and Automation Engineer passionate about bringing smart systems to life through a blend of electronics, coding, and creativity. Active Forex trader. Passionate about automated trading and risk management.</p>
+<a class="btn" href="#contact">Contact Me</a>
+<a class="btn secondary" href="https://your-trading-website.com" target="_blank">My Trading</a>
+<div style="margin-top:10px;color:var(--purple);font-size:13px">Phone: 0752936575 · Email: mjmarsath2002@gmail.com</div>
+</div>
+<div class="profile-frame"><img src="WhatsApp Image 2025-11-18 at 14.48.53_22ac2e3c.jpg" alt="Arsath"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="card">
+<h2 style="color:var(--orange);">About Me</h2>
+<p style="color:var(--purple);font-weight:600;">Combining engineering thinking with financial markets. Passionate about IoT, robotics, and industrial automation.</p>
+<h3 style="color:var(--yellow);">Skills</h3>
+<div class="skills">
+<span class="chip">Instrumentation</span>
+<span class="chip">Automation</span>
+<span class="chip">Forex Trading</span>
+<span class="chip">Technical Analysis</span>
+<span class="chip">Python</span>
+<span class="chip">Algo Backtesting</span>
+<span class="chip">Footballer</span>
+<span class="chip">Cricketer</span>
+</div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="card">
+<h2 style="color:var(--orange);">Resume</h2>
+<div style="margin-top:12px;">
+<a href="Academic_CV_Template__1_.pdf" target="_blank" class="trading-btn">Download My CV</a>
+</div>
+</section>
+
+<!-- TRADING -->
+<section id="trading" class="trading-card">
+<h2 style="color:var(--orange);">Trading Stats</h2>
+<div class="trade-head">
+<div class="trade-thumb"><img src="medium-ts-05-pack-of-5-stock-market-chart-patterns-poster-original-imahf3hv75phzfyj.webp" alt="Trading"></div>
+<div>
+<p><strong>Arsath — Forex Trader</strong></p>
+<p style="color:var(--purple);font-size:13px">Specialized in FX strategies & risk management.</p>
+</div>
+</div>
+<div class="trade-stats">
+<div class="stat"><b>+8%</b> Monthly</div>
+<div class="stat"><b>+20%</b> Annual</div>
+<div class="stat"><b>95%</b> Win Rate</div>
+</div>
+<div style="margin-top:16px;">
+<a href="https://mayonly-use.github.io/fx.github.io" target="_blank" class="trading-btn">Click Here — My Trading Website</a>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="card">
+<h2 style="color:var(--orange);">Contact Me</h2>
+<div class="contact-list">
+<a href="mailto:mjmarsath2002@gmail.com">Email: mjmarsath2002@gmail.com</a>
+<a href="tel:0752936575">Phone: 0752936575</a>
+<a href="https://linkedin.com/in/mohammed-jiffry-mohammed-arsath-05ba33354" target="_blank">LinkedIn Profile</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+&copy; 2025 Mohammed Arsath. All rights reserved.
+</footer>
+</div>
+</body>
+</html>
